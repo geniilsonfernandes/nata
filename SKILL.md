@@ -87,7 +87,7 @@ Em React Native, Swift ou outra, use os valores de `guias/cores-e-cantos.md` e a
 
 ## Ao mudar a Nata
 
-A página em `site/` usa os arquivos de `arquivos/` diretamente. Componente novo ganha um bloco em `site/src/App.tsx`. Confira com `npm --prefix site run build`. Envio ao GitHub e publicação (`vercel deploy --prod`, na raiz) só quando a pessoa pedir.
+A página em `site/` usa os arquivos de `arquivos/` diretamente. Componente novo ganha um bloco em `site/src/App.tsx`. Confira com `npm --prefix site run build`. Cada envio à `main` publica em https://nata-ui.vercel.app, então só envie quando a pessoa pedir.
 
 ## Conferir antes de entregar
 

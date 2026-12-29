@@ -19,4 +19,4 @@ npm --prefix site ci
 npm --prefix site run dev
 ```
 
-O endereço é `http://localhost:5190`. Para publicar na Vercel, rode `vercel deploy --prod` na raiz do repositório.
+O endereço é `http://localhost:5190`. No ar: https://nata-ui.vercel.app. Cada envio à `main` publica a página sozinho.
