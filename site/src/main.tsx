@@ -1,6 +1,4 @@
-import '@fontsource-variable/figtree/index.css'
-import '@fontsource-variable/fraunces/opsz.css'
-import '../../arquivos/nata.css'
+import '../../arquivos/tema'
 import './site.css'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'

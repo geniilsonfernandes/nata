@@ -1,6 +1,8 @@
+'use client'
+
 import { ArrowLeft, X } from 'lucide-react'
 import { Dialog } from 'radix-ui'
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import { foot, showField, useVisibleArea } from './gaveta'
 import { Discard, IconButton, useReturnFocus } from './ui'
 
@@ -29,6 +31,7 @@ const useWide = () =>
       return () => mq.removeEventListener('change', cb)
     },
     () => matchMedia(query).matches,
+    () => false, // no servidor
   )
 
 const render = (c: Panel['children'], dismiss: () => void) => (typeof c === 'function' ? c(dismiss) : c)
@@ -42,6 +45,7 @@ export function GavetaDupla({ open, onClose, title, dirty = false, children, det
   const { inset } = useVisibleArea(open)
   const returnFocus = useReturnFocus(open)
   const detailTitle = useId()
+  const first = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLElement>(null)
   const isOpen = useRef(open)
   const detailOpen = open && !!detail
@@ -62,14 +66,22 @@ export function GavetaDupla({ open, onClose, title, dirty = false, children, det
   const question = asking && <Discard onDiscard={() => (asking === 'all' ? onClose() : detail?.onClose())} onKeep={() => setAsking(null)} />
 
   // o foco entra na segunda gaveta e, ao fechar, volta para o item que a abriu
-  useEffect(() => { isOpen.current = open }, [open])
+  const item = useRef<Element | null>(null)
+  useLayoutEffect(() => { isOpen.current = open }, [open])
+  useLayoutEffect(() => {
+    if (detailOpen) item.current = document.activeElement
+  }, [detailOpen])
   useEffect(() => {
     if (!detailOpen) return
-    const from = document.activeElement
-    panel.current?.focus({ preventScroll: true })
+    // um campo com autoFocus já pode ter recebido o foco
+    if (!panel.current?.contains(document.activeElement)) panel.current?.focus({ preventScroll: true })
+    const [from, list] = [item.current, first.current]
     return () => {
       requestAnimationFrame(() => {
-        if (isOpen.current && from instanceof HTMLElement && from.isConnected) from.focus()
+        if (!isOpen.current) return
+        // o item pode ter sido excluído: nesse caso o foco fica na lista
+        const target = from?.isConnected ? from : list
+        if (target instanceof HTMLElement) target.focus()
       })
     }
   }, [detailOpen])
@@ -90,7 +102,7 @@ export function GavetaDupla({ open, onClose, title, dirty = false, children, det
           }}
           style={{ '--keyboard': `${inset}px`, '--foot': foot(inset) } as CSSProperties}
         >
-          <div className="duo-panel" inert={!!detail && !wide}>
+          <div ref={first} tabIndex={-1} className="duo-panel" inert={!!detail && !wide}>
             <div className="sheet-body" onFocus={showField}>
               <div className="panel-head">
                 <Dialog.Title>{title}</Dialog.Title>

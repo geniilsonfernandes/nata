@@ -21,7 +21,7 @@ Qual gaveta usar e como ela se comporta. Os componentes estão em `../arquivos/g
 2. Um botão preto por gaveta, no `sheet-foot`, sempre à vista.
 3. Esc fecha uma por vez, a última primeiro. Tocar fora da dupla fecha as duas.
 4. Com algo digitado, passe `dirty`: fechar ou trocar de item pergunta antes.
-5. O foco entra na gaveta que abriu e volta para quem abriu.
+5. O foco entra na gaveta que abriu e volta para quem abriu. Se esse item foi excluído, fica na lista.
 
 ## Dupla
 

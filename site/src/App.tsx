@@ -5,15 +5,16 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import css from '../../arquivos/nata.css?raw'
 import { Gaveta } from '../../arquivos/gaveta'
 import { Modal } from '../../arquivos/modal'
+import { Pizza } from '../../arquivos/pizza'
 import { Button, ErrorText, Field, focusOnOpen, IconButton, Options, Progress } from '../../arquivos/ui'
 import { FormPlanta } from './FormPlanta'
 import { Gavetas } from './Gavetas'
 import { Movimento } from './Movimento'
-import { Bloco, Codigo, Copiar, Secao } from './pecas'
+import { Bloco, Codigo, comando, Copiar, Secao } from './pecas'
 
 const SECOES = [
   ['sobre', 'Sobre'], ['instalar', 'Instalar'], ['exemplo', 'Exemplo'], ['cores', 'Cores'], ['fontes', 'Fontes'], ['cantos', 'Cantos'], ['botoes', 'Botões'], ['campos', 'Campos'],
-  ['selecao', 'Seleção'], ['avisos', 'Avisos'], ['janelas', 'Janelas'], ['gavetas', 'Gavetas'], ['movimento', 'Movimento'], ['icones', 'Ícones'],
+  ['selecao', 'Seleção'], ['avisos', 'Avisos'], ['janelas', 'Janelas'], ['gavetas', 'Gavetas'], ['pizza', 'Pizza'], ['movimento', 'Movimento'], ['icones', 'Ícones'],
 ] as const
 
 /** Os valores saem do próprio nata.css, então nunca ficam desatualizados aqui */
@@ -265,6 +266,42 @@ function Janelas() {
   )
 }
 
+const GASTOS = [
+  { id: 'terra', label: 'Terra e adubo', value: 92 }, { id: 'vasos', label: 'Vasos', value: 78 }, { id: 'mudas', label: 'Mudas', value: 64 }, { id: 'agua', label: 'Água', value: 41 },
+  { id: 'luz', label: 'Luz de cultivo', value: 23 }, { id: 'luvas', label: 'Luvas', value: 14 }, { id: 'etiquetas', label: 'Etiquetas', value: 2 },
+]
+
+function Graficos() {
+  const [aberto, setAberto] = useState('')
+  return (
+    <div className="grade">
+      <div>
+        <Pizza title="Gastos com plantas" format={(v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} slices={GASTOS.map((g) => ({ ...g, onClick: () => setAberto(g.label) }))} />
+      </div>
+      <Bloco
+        titulo="Como usar"
+        codigo={`<Pizza
+  title="Gastos com plantas"
+  format={brl}
+  slices={gastos.map((g) => ({
+    id: g.id,
+    label: g.nome,
+    value: g.valor,
+    onClick: () => abrir(g),
+  }))}
+/>`}
+      >
+        <ul className="pontos">
+          <li>Até cinco fatias. O que passa disso vira “Outros”, que abre com um toque.</li>
+          <li>Só para partes de um mesmo total. Para comparar meses, use barras.</li>
+          <li>Tocar na fatia ou na linha abre o item, se você passar <code>onClick</code>.</li>
+        </ul>
+        <p className="apoio" role="status">{aberto ? `Você tocou em ${aberto}.` : 'Toque em uma fatia.'}</p>
+      </Bloco>
+    </div>
+  )
+}
+
 export function App() {
   const [tema, setTema] = useTema()
   const atual = useSecaoAtual()
@@ -308,23 +345,47 @@ export function App() {
             </div>
           </section>
 
-          <Secao id="instalar" titulo="Instalar a skill" texto="A Nata é uma skill do Claude Code: depois de instalada, é só pedir e ele aplica o estilo no seu projeto.">
+          <Secao id="instalar" titulo="Instalar" texto="Há dois jeitos, e eles funcionam juntos: o comando traz as peças prontas, e a skill ensina o Claude Code a montar telas com elas.">
             <div className="card bloco">
+              <h3>Em um app novo, com um comando</h3>
               <ol className="instalar">
                 <li>
-                  <h3>1. Instale</h3>
-                  <p>Cole no terminal. Precisa ter o Git e o Claude Code. No Windows, use o PowerShell.</p>
-                  <Codigo nome="comando de instalar" texto={'git clone https://github.com/geniilsonfernandes/nata.git "$HOME/.claude/skills/nata"'} />
+                  <h4>1. Prepare o app</h4>
+                  <p>Precisa de React 19, TypeScript e Tailwind 4. No Next.js já vem pronto. No Vite, siga a <a href="https://ui.shadcn.com/docs/installation/vite">preparação do shadcn</a> até antes do <code>init</code>.</p>
                 </li>
                 <li>
-                  <h3>2. Use</h3>
+                  <h4>2. Instale a base</h4>
+                  <p>Traz fontes, cores, botões e campos. Use em app novo: as cores do shadcn têm nomes iguais aos da Nata.</p>
+                  <Codigo nome="comando de instalar a base" texto={comando('nata', 'init')} />
+                </li>
+                <li>
+                  <h4>3. Adicione o que precisar</h4>
+                  <p>Janela, gavetas e pizza têm o comando na própria seção. O código fica no seu projeto, em <code>components/nata</code>.</p>
+                  <Codigo nome="exemplo de comando" texto={comando('gaveta')} />
+                </li>
+                <li>
+                  <h4>4. Atualize quando quiser</h4>
+                  <p>Rode o comando da peça com <code>--diff</code> para ver o que mudou e com <code>--overwrite</code> para trocar. Trocar apaga o que você mudou no arquivo.</p>
+                </li>
+              </ol>
+            </div>
+            <div className="card bloco">
+              <h3>Com o Claude Code, pela skill</h3>
+              <ol className="instalar">
+                <li>
+                  <h4>1. Instale</h4>
+                  <p>Cole no terminal. Precisa ter o Git e o Claude Code. No Windows, use o PowerShell.</p>
+                  <Codigo nome="comando de instalar a skill" texto={'git clone https://github.com/geniilsonfernandes/nata.git "$HOME/.claude/skills/nata"'} />
+                </li>
+                <li>
+                  <h4>2. Use</h4>
                   <p>Abra seu projeto numa conversa nova do Claude Code e peça com suas palavras, ou digite <code>/nata</code>.</p>
                   <Codigo nome="pedido de exemplo" texto="Aplica a Nata neste app" />
                 </li>
                 <li>
-                  <h3>3. Atualize</h3>
+                  <h4>3. Atualize</h4>
                   <p>Traz a versão mais nova da skill. Os apps que já usam a Nata não mudam sozinhos.</p>
-                  <Codigo nome="comando de atualizar" texto={'git -C "$HOME/.claude/skills/nata" pull'} />
+                  <Codigo nome="comando de atualizar a skill" texto={'git -C "$HOME/.claude/skills/nata" pull'} />
                 </li>
               </ol>
             </div>
@@ -430,12 +491,16 @@ export function App() {
             </div>
           </Secao>
 
-          <Secao id="janelas" titulo="Janelas" texto="Entram rápido, saem mais rápido ainda e nunca jogam fora o que foi escrito sem perguntar.">
+          <Secao id="janelas" peca="modal" titulo="Janelas" texto="Entram rápido, saem mais rápido ainda e nunca jogam fora o que foi escrito sem perguntar.">
             <Janelas />
           </Secao>
 
-          <Secao id="gavetas" titulo="Gavetas" texto="Cinco jeitos de abrir algo sem sair da tela. Todas fecham com Esc, no X ou tocando fora.">
+          <Secao id="gavetas" peca="gaveta-dupla" titulo="Gavetas" texto="Cinco jeitos de abrir algo sem sair da tela. Todas fecham com Esc, no X ou tocando fora. O comando traz todas.">
             <Gavetas />
+          </Secao>
+
+          <Secao id="pizza" peca="pizza" titulo="Pizza" texto="Mostra para onde vai um total. A lista diz o mesmo em texto, então a cor nunca fala sozinha.">
+            <Graficos />
           </Secao>
 
           <Secao id="movimento" titulo="Movimento" texto="Rápido, discreto e sem quicar. Se não confirma um toque nem mostra de onde algo veio, não anima.">

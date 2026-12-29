@@ -32,6 +32,12 @@
   --danger: light-dark(#b3261e, #ff9b90);
   --warn: light-dark(#8a5200, #f5c04f);
 
+  /* fatias do gráfico: a ordem mantém as vizinhas distintas para daltônicos */
+  --pie-1: light-dark(#f47230, #e76624);
+  --pie-2: light-dark(#257de0, #338ced);
+  --pie-3: light-dark(#00b894, #00a888);
+  --pie-4: light-dark(#6a4ce2, #9887ef);
+
   /* cores do assunto do app entram aqui, com nome próprio */
 
   --shadow: 0 8px 28px light-dark(rgb(60 45 30 / 0.14), rgb(0 0 0 / 0.5));
@@ -219,6 +225,26 @@
   @media (max-width: 520px) {
     .modal .actions .btn-primary { flex: 1; }
   }
+
+  /* pizza: o gráfico em cima e, com espaço, ao lado da lista */
+  .pie { container-type: inline-size; }
+  .pie-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .pie-value { flex: none; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .pie-body { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 12px; }
+  .pie-body > svg { width: 160px; margin: 0 auto; }
+  .pie-body > svg > * { stroke: var(--surface); stroke-width: 1.5; stroke-linejoin: round; transition: opacity var(--t-fast) ease; }
+  .pie-body > svg > circle { stroke: none; }
+  .pie-row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 8px; border-radius: var(--r-md); font-size: 14px; text-align: left; }
+  .pie-row > i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+  .pie-label { display: flex; flex: 1; align-items: center; gap: 4px; min-width: 0; }
+  .pie-label > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pie-label > svg { flex: none; color: var(--muted); }
+  [aria-expanded="true"] > .pie-label > svg { rotate: 180deg; }
+  .pie-row > b { flex: none; width: 40px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .pie li { border-radius: var(--r-md); }
+  .pie li[data-active], button.pie-row:active { background: var(--hover); }
+  @media (hover: hover) { button.pie-row:hover { background: var(--hover); } }
+  @container (min-width: 340px) { .pie-body { grid-template-columns: 128px minmax(0, 1fr); } .pie-body > svg { width: 128px; } }
 
   /* espera: só aparece depois de 300ms */
   .spin { animation: nata-fade-in 150ms ease 300ms backwards, nata-spin 800ms linear infinite; }

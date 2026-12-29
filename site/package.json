@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --port 5190",
-    "build": "tsc -p . && vite build",
+    "catalogo": "node catalogo.mjs",
+    "dev": "npm run catalogo && vite --port 5190",
+    "build": "npm run catalogo && tsc -p . && vite build",
     "preview": "vite preview --port 5190"
   },
   "dependencies": {

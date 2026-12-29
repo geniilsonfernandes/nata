@@ -23,10 +23,12 @@ Rápida, calma e com poucas cores. O que faz os apps parecerem da mesma família
 |---|---|
 | `arquivos/nata.css` | cores, cantos, tempos e classes dos componentes, claro e escuro |
 | `arquivos/tailwind.css` | liga as cores ao Tailwind v4 (`bg-surface`, `text-muted`, `rounded-card`) |
+| `arquivos/tema.ts` | importa as fontes e o `nata.css`; `ui.tsx` já o chama |
 | `arquivos/ui.tsx` | botão, botão de ícone, campo, erro, opções, progresso |
 | `arquivos/modal.tsx` | janela para computador (Radix) |
 | `arquivos/gaveta.tsx` | gaveta de baixo, lateral, flutuante e empilhada (Vaul) |
 | `arquivos/gaveta-dupla.tsx` | duas gavetas lado a lado, lista e detalhe (Radix); copie junto com `gaveta.tsx` |
+| `arquivos/pizza.tsx` | gráfico de pizza com lista, até cinco partes |
 | `arquivos/icone.svg` e `gerar-icones.mjs` | base do ícone do app e geração dos PNGs |
 | `guias/cores-e-cantos.md` | leia antes de escolher cor, canto ou fonte |
 | `guias/formularios.md` | leia antes de mexer em campo, validação ou formulário |
@@ -38,17 +40,20 @@ Rápida, calma e com poucas cores. O que faz os apps parecerem da mesma família
 
 ## App novo
 
+**Com React 19, TypeScript e Tailwind 4, use o catálogo:**
+
+1. O atalho `@/` precisa existir. No Next.js já vem; no Vite, configure em `vite.config.ts`, `tsconfig.json` e `tsconfig.app.json`, e deixe `@import "tailwindcss";` no CSS principal.
+2. `npx shadcn@latest init https://nata-ui.vercel.app/r/nata.json` traz fontes, cores, botões e campos. Não rode o `init` padrão do shadcn: as cores dele têm nomes iguais aos daqui.
+3. `npx shadcn@latest add https://nata-ui.vercel.app/r/<peça>.json` para `modal`, `gaveta`, `gaveta-dupla` e `pizza`. Cada peça traz as que ela usa.
+4. Tudo fica em `components/nata`. As cores já seguem o tema do aparelho; não use `dark:` para trocá-las.
+
+**Sem Tailwind ou em JavaScript, copie:**
+
 1. `npm install @fontsource-variable/figtree @fontsource-variable/fraunces lucide-react`, mais `radix-ui` se usar a janela, `vaul` se usar a gaveta e os dois para a dupla. As gavetas pedem React 19.
-2. Copie de `arquivos/` só o que for usar. O app passa a ser dono da cópia.
-3. No arquivo de entrada, nesta ordem:
-   ```ts
-   import '@fontsource-variable/figtree/index.css'
-   import '@fontsource-variable/fraunces/opsz.css'
-   import './nata.css'
-   ```
-   Com Tailwind, em vez de `nata.css` importe um CSS com `@import "tailwindcss"; @import "./nata.css"; @import "./tailwind.css";`.
-4. No `index.html`, `theme-color` `#f8f7f2` no claro e `#171513` no escuro.
-5. Projeto em JavaScript: tire os tipos e renomeie para `.jsx`.
+2. Copie de `arquivos/` só o que for usar, sempre com `tema.ts` e `nata.css`. O app passa a ser dono da cópia.
+3. Em JavaScript, tire os tipos e renomeie para `.jsx`.
+
+**Nos dois casos:** `theme-color` `#f8f7f2` no claro e `#171513` no escuro.
 
 ## App que já existe
 
@@ -84,6 +89,7 @@ Em React Native, Swift ou outra, use os valores de `guias/cores-e-cantos.md` e a
 - **Foco perdido:** se um menu abre uma janela e fecha com animação, ele rouba o foco de volta. Evite com `onCloseAutoFocus`.
 - **Rodapé fixo da gaveta:** precisa descontar o respiro de baixo, senão o conteúdo aparece sob o botão. A classe `.sheet-foot` já faz isso.
 - **Foco que não volta ao fechar:** o Radix só devolve o foco com o `Trigger` dele. As peças daqui usam `useReturnFocus`, de `ui.tsx`.
+- **Esc logo depois de digitar fecha sem perguntar:** se o formulário avisa a gaveta por efeito que há algo digitado, use `useLayoutEffect`; com `useEffect` o aviso chega tarde.
 - **Gaveta flutuante que não arrasta:** não remova o `::after` que o Vaul cria; deixe transparente.
 - **`field-sizing: content`** ignora `rows`: defina `min-height` no texto longo.
 - **Barra de progresso preta em um lugar e laranja em outro:** é sempre `--hl`. Só vira `--danger` ou `--warn` quando avisa de um limite.
@@ -91,7 +97,7 @@ Em React Native, Swift ou outra, use os valores de `guias/cores-e-cantos.md` e a
 
 ## Ao mudar a Nata
 
-A página em `site/` usa os arquivos de `arquivos/` diretamente. Componente novo ganha um bloco em `site/src/App.tsx`. Confira com `npm --prefix site run build`. Cada envio à `main` publica em https://nata-ui.vercel.app, então só envie quando a pessoa pedir.
+A página em `site/` usa os arquivos de `arquivos/` diretamente. Componente novo ganha um bloco em `site/src/App.tsx` e uma linha em `site/catalogo.mjs`, que gera o catálogo a cada build. Para testar a instalação antes de publicar, gere com `NATA_URL=http://localhost:5899` e sirva `site/public`. Confira com `npm --prefix site run build`. Cada envio à `main` publica em https://nata-ui.vercel.app, então só envie quando a pessoa pedir.
 
 ## Conferir antes de entregar
 

@@ -1,3 +1,5 @@
+'use client'
+
 import { X } from 'lucide-react'
 import { Dialog } from 'radix-ui'
 import { useState, type ReactNode } from 'react'

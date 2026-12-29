@@ -1,3 +1,5 @@
+'use client'
+
 import { X } from 'lucide-react'
 import { createContext, useContext, useEffect, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react'
 import { Drawer } from 'vaul'
@@ -23,7 +25,7 @@ interface Props {
 
 /** Parte da tela acima do teclado. inset = quanto o teclado cobre embaixo */
 export function useVisibleArea(active: boolean) {
-  const [area, setArea] = useState(() => ({ height: window.innerHeight, inset: 0 }))
+  const [area, setArea] = useState(() => ({ height: typeof window === 'undefined' ? 0 : window.innerHeight, inset: 0 }))
   useEffect(() => {
     const vv = window.visualViewport
     if (!active || !vv) return

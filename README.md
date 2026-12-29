@@ -2,7 +2,20 @@
 
 Identidade visual creme para apps, em forma de skill do Claude Code: guias, cores, componentes React e ícone.
 
-Veja os componentes em https://nata-ui.vercel.app. Para instalar:
+Veja os componentes em https://nata-ui.vercel.app.
+
+## Em um app novo
+
+Com React 19, TypeScript e Tailwind 4:
+
+```bash
+npx shadcn@latest init https://nata-ui.vercel.app/r/nata.json
+npx shadcn@latest add https://nata-ui.vercel.app/r/gaveta.json
+```
+
+O primeiro traz fontes, cores, botões e campos. O segundo é um exemplo: há também `modal`, `gaveta-dupla` e `pizza`.
+
+## Como skill do Claude Code
 
 ```bash
 git clone https://github.com/geniilsonfernandes/nata.git "$HOME/.claude/skills/nata"

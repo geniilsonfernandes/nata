@@ -4,13 +4,17 @@ import { IconButton } from '../../arquivos/ui'
 
 export const Copiar = createContext<(texto: string, aviso: string) => void>(() => {})
 
-export function Secao({ id, titulo, texto, children }: { id: string; titulo: string; texto: string; children: ReactNode }) {
+/** Comando que instala uma peça do catálogo; os nomes estão em ../catalogo.mjs */
+export const comando = (peca: string, acao = 'add') => `npx shadcn@latest ${acao} https://nata-ui.vercel.app/r/${peca}.json`
+
+export function Secao({ id, titulo, texto, peca, children }: { id: string; titulo: string; texto: string; peca?: string; children: ReactNode }) {
   return (
     <section id={id} className="secao" aria-labelledby={`${id}-t`}>
       <header>
         <h2 id={`${id}-t`}>{titulo}</h2>
         <p>{texto}</p>
       </header>
+      {peca && <Codigo texto={comando(peca)} nome={`comando de instalar ${titulo}`} />}
       {children}
     </section>
   )
