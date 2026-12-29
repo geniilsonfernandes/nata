@@ -367,7 +367,6 @@ export function App() {
                   <h3>1. Instale</h3>
                   <p>Cole no terminal. Precisa ter o Git e o Claude Code. No Windows, use o PowerShell.</p>
                   <Codigo nome="comando de instalar" texto={'git clone https://github.com/geniilsonfernandes/nata.git "$HOME/.claude/skills/nata"'} />
-                  <p className="apoio">O repositório é privado: por enquanto, só instala quem tem acesso a ele no GitHub.</p>
                 </li>
                 <li>
                   <h3>2. Use</h3>
@@ -499,7 +498,7 @@ export function App() {
             </div>
           </Secao>
 
-          <p className="pe">Esta página usa os mesmos arquivos que a Nata copia para os apps.</p>
+          <p className="pe">Esta página usa os mesmos arquivos que a Nata copia para os apps. O <a href="https://github.com/geniilsonfernandes/nata">código está no GitHub</a>, com licença MIT.</p>
         </main>
       </div>
       <div className="copiado" role="status">{aviso}</div>

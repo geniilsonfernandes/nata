@@ -66,6 +66,7 @@ details.codigo { border-top: 1px solid var(--line); padding-top: 4px; margin-bot
 .exemplo .titulo-tela { font: 500 28px/1.25 var(--font-title); letter-spacing: -0.01em; }
 
 .pe { color: var(--muted); font-size: 13px; }
+.pe a { color: var(--text); font-weight: 600; }
 .copiado { position: fixed; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; z-index: 60; translate: -50% 0; padding: 10px 20px; border-radius: var(--r-full); background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .copiado:empty { display: none; }
 
