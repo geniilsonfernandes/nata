@@ -10,7 +10,7 @@ import { Movimento } from './Movimento'
 import { Bloco, Copiar, Secao } from './pecas'
 
 const SECOES = [
-  ['exemplo', 'Exemplo'], ['cores', 'Cores'], ['fontes', 'Fontes'], ['cantos', 'Cantos'], ['botoes', 'Botões'], ['campos', 'Campos'],
+  ['sobre', 'Sobre'], ['exemplo', 'Exemplo'], ['cores', 'Cores'], ['fontes', 'Fontes'], ['cantos', 'Cantos'], ['botoes', 'Botões'], ['campos', 'Campos'],
   ['selecao', 'Seleção'], ['avisos', 'Avisos'], ['janelas', 'Janelas'], ['movimento', 'Movimento'], ['icones', 'Ícones'],
 ] as const
 
@@ -349,7 +349,16 @@ export function App() {
           {SECOES.map(([id, t]) => <a key={id} href={`#${id}`} aria-current={atual === id ? 'true' : undefined}>{t}</a>)}
         </nav>
         <main className="secoes">
-          <p className="intro">Fundo creme, ação em preto, títulos com serifa e laranja só nos detalhes. Todas as peças abaixo funcionam: toque, escreva e troque o tema.</p>
+          <section id="sobre" className="sobre" aria-labelledby="sobre-t">
+            <h2 id="sobre-t">Uma identidade só para todos os meus apps</h2>
+            <p>A Nata é um design system: um conjunto de cores, fontes, componentes e regras que deixa meus aplicativos com a mesma cara e o mesmo jeito de usar.</p>
+            <p>Ela é calma de propósito. O fundo é creme, a ação principal é preta, os títulos têm serifa e o laranja aparece pouco, só para mostrar progresso e novidade. O nome vem daí: nata é o creme do leite e também a melhor parte das coisas.</p>
+            <p>Já uso a Nata no meu app de finanças e no que organiza minhas inscrições do YouTube. Tudo nesta página funciona: toque, escreva e troque o tema.</p>
+            <div className="autor">
+              <img src="/genilson.webp" width={72} height={72} alt="Foto de Genilson Fernandes" />
+              <div><span className="apoio">Criado por</span><strong>Genilson Fernandes</strong><span className="apoio">Desenvolvedor full stack</span></div>
+            </div>
+          </section>
 
           <Secao id="exemplo" titulo="Tudo junto" texto="Uma tela pequena, com um só botão preto e o laranja mostrando o progresso.">
             <Exemplo />
