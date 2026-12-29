@@ -76,3 +76,32 @@ details.codigo { border-top: 1px solid var(--line); padding-top: 4px; margin-bot
   html { scroll-behavior: auto; }
   .codigo summary svg { transition: none; }
 }
+
+/* Movimento */
+.ritmo { display: grid; gap: 8px; max-width: 380px; }
+.trilha { display: grid; gap: 6px; }
+.trilha strong { font-weight: 600; }
+.trilha .apoio { white-space: nowrap; }
+.pista { height: 24px; overflow: hidden; border-radius: var(--r-full); background: var(--soft); }
+.pista i { display: block; height: 100%; }
+.pista i::before { content: ""; display: block; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); }
+.passos, .pontos { display: grid; gap: 10px; padding-left: 20px; }
+.passos { list-style: decimal; }
+.pontos { list-style: disc; }
+.passos ::marker, .pontos ::marker { color: var(--muted); }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; }
+.receitas { width: 100%; border-collapse: collapse; text-align: left; }
+.receitas th, .receitas td { padding: 12px 16px 12px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.receitas thead th { padding-top: 0; border: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+.receitas tbody th { font-weight: 600; }
+.receitas td[data-t] { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) {
+  .receitas, .receitas tbody { display: block; }
+  .receitas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .receitas tr { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .receitas tbody tr:first-child { padding-top: 0; border: 0; }
+  .receitas th, .receitas td { padding: 0; border: 0; }
+  .receitas tbody th, .receitas td:nth-child(2) { flex: 1 0 100%; }
+  .receitas td[data-t] { font-size: 13px; }
+  .receitas td[data-t]::before { content: attr(data-t) ": "; }
+}

@@ -6,11 +6,12 @@ import css from '../../arquivos/nata.css?raw'
 import { Gaveta } from '../../arquivos/gaveta'
 import { Modal } from '../../arquivos/modal'
 import { Button, ErrorText, Field, focusOnOpen, IconButton, Options, Progress } from '../../arquivos/ui'
+import { Movimento } from './Movimento'
 import { Bloco, Copiar, Secao } from './pecas'
 
 const SECOES = [
   ['exemplo', 'Exemplo'], ['cores', 'Cores'], ['fontes', 'Fontes'], ['cantos', 'Cantos'], ['botoes', 'Botões'], ['campos', 'Campos'],
-  ['selecao', 'Seleção'], ['avisos', 'Avisos'], ['janelas', 'Janelas'], ['icones', 'Ícones'],
+  ['selecao', 'Seleção'], ['avisos', 'Avisos'], ['janelas', 'Janelas'], ['movimento', 'Movimento'], ['icones', 'Ícones'],
 ] as const
 
 /** Os valores saem do próprio nata.css, então nunca ficam desatualizados aqui */
@@ -452,6 +453,10 @@ export function App() {
 
           <Secao id="janelas" titulo="Janelas e gavetas" texto="Entram rápido, saem mais rápido ainda e nunca jogam fora o que foi escrito sem perguntar.">
             <Janelas />
+          </Secao>
+
+          <Secao id="movimento" titulo="Movimento" texto="Rápido, discreto e sem quicar. Se não confirma um toque nem mostra de onde algo veio, não anima.">
+            <Movimento />
           </Secao>
 
           <Secao id="icones" titulo="Ícones" texto="Todos do Lucide, com um significado para cada um. Tamanhos de 16, 20, 24 e 32 px.">

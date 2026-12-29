@@ -49,11 +49,14 @@
 
   /* movimento */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
   --t-press: 120ms;
   --t-fast: 160ms;
   --t-base: 200ms;
   --t-exit: 120ms;
   --t-progress: 400ms;
+  --t-sheet: 500ms;
 }
 :root.light { color-scheme: light; }
 :root.dark { color-scheme: dark; }
