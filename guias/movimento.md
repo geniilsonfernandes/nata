@@ -52,6 +52,8 @@ Não use `ease-in` (começa devagar e parece atraso), `transition: all` nem dura
 | Janela | `scale(.96)` + opacidade, a partir do centro | `--t-base` | `--t-exit` |
 | Fundo escurecido | opacidade | igual à peça que ele acompanha | igual |
 | Gaveta | `translateY(100%)`, segue o dedo | `--t-sheet` | `--t-sheet` |
+| Gaveta dupla | as duas andam juntas com `translateX` | `--t-sheet` | `--t-sheet` |
+| Gaveta empilhada | a de baixo recua para `scale(.95)` | `--t-sheet` | `--t-sheet` |
 | Aviso | padrão do Sonner | padrão | padrão |
 | Seção recolhível | só a seta gira; o conteúdo aparece direto | `--t-base` | `--t-base` |
 | Progresso | `translateX` do preenchimento, em `--hl` | `--t-progress` | igual |

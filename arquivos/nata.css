@@ -163,16 +163,59 @@
   .panel-text { color: var(--muted); }
   .actions { display: flex; justify-content: flex-end; gap: 8px; }
   .discard { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .modal:has(.discard) form .actions, .sheet:has(> .discard) .sheet-foot { display: none; }
+  .modal:has(.discard) form .actions, .sheet:has(> .discard) .sheet-foot, .duo-panel:has(> .discard) .sheet-foot { display: none; }
 
-  .sheet { position: fixed; inset: auto 0 0; z-index: 50; display: flex; flex-direction: column; max-width: 512px; margin-inline: auto; border-radius: var(--r-xl) var(--r-xl) 0 0; background: var(--raised); outline: 0; }
+  .sheet { --gap: 0px; position: fixed; z-index: 50; display: flex; flex-direction: column; background: var(--raised); outline: 0; }
+  .sheet-bottom { inset: auto var(--gap) calc(var(--keyboard) + var(--gap)); max-width: 512px; margin-inline: auto; border-radius: var(--r-xl) var(--r-xl) 0 0; }
+  .sheet-right, .sheet-left { top: var(--gap); bottom: calc(var(--keyboard) + var(--gap)); width: min(420px, calc(100% - 40px)); }
+  .sheet-right { right: var(--gap); border-radius: var(--r-xl) 0 0 var(--r-xl); }
+  .sheet-left { left: var(--gap); border-radius: 0 var(--r-xl) var(--r-xl) 0; }
+  .sheet-floating { --gap: max(12px, env(safe-area-inset-bottom)); --initial-transform: calc(100% + 40px); border-radius: var(--r-xl); }
+  /* o Vaul estica o fundo até a borda da tela. Só esconda: sem este pedaço, ele não deixa arrastar com a página rolada */
+  .sheet-floating::after { background: none !important; }
+  /* empilhada: a de baixo recua. O !important vence a transição que o Vaul escreve no elemento */
+  .overlay-nested { z-index: 50; background: rgb(0 0 0 / 0.3); }
+  .sheet[data-covered] { transition: scale var(--t-sheet) var(--ease-sheet), translate var(--t-sheet) var(--ease-sheet) !important; }
+  .sheet-bottom[data-covered="true"] { scale: 0.95; translate: 0 -20px; }
+  .sheet-right[data-covered="true"] { translate: -32px 0; }
+  .sheet-left[data-covered="true"] { translate: 32px 0; }
   .sheet-handle { flex: none; width: 48px; height: 6px; margin: 12px auto 0; border-radius: var(--r-full); background: var(--line); }
-  .sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: 12px 20px var(--foot); }
+  .sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: 12px 20px var(--foot); border-radius: inherit; }
   .sheet-content { margin-top: 12px; }
-  .sheet > .discard { flex: none; padding: 16px 20px max(24px, env(safe-area-inset-bottom)); }
+  .sheet > .discard, .duo-panel > .discard { flex: none; padding: 16px 20px var(--foot); }
   /* botões sempre visíveis; desconta o respiro de baixo para encostar na borda */
   .sheet-foot { position: sticky; bottom: calc(-1 * var(--foot)); display: flex; gap: 8px; margin: 0 -20px calc(-1 * var(--foot)); padding: 12px 20px var(--foot); background: var(--raised); }
-  .sheet-foot .btn-primary, .sheet > .discard .btn-primary { flex: 1; }
+  .sheet-foot .btn-primary, .sheet > .discard .btn-primary, .duo-panel > .discard .btn-primary { flex: 1; }
+  /* de lado, a gaveta ocupa a altura toda: os botões descem até a borda */
+  :is(.sheet-right, .sheet-left, .duo-panel) :is(.sheet-body, .sheet-content, .sheet-content > .form) { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+  :is(.sheet-right, .sheet-left, .duo-panel) .sheet-body { padding-top: max(16px, env(safe-area-inset-top)); }
+  :is(.sheet-right, .sheet-left, .duo-panel) :is(.sheet-content, .sheet-content > .form) { flex: 1 0 auto; }
+  :is(.sheet-right, .sheet-left, .duo-panel) .sheet-foot { margin-top: auto; }
+
+  /* dupla: a caixa tem a largura de uma gaveta, e a primeira anda para fora dela */
+  .duo { --out: 100%; position: fixed; inset: 0 0 var(--keyboard) auto; z-index: 50; width: min(420px, 100%); outline: 0; }
+  .duo[data-state="open"] { animation: nata-side-in var(--t-sheet) var(--ease-sheet); }
+  .duo[data-state="closed"] { animation: nata-side-out var(--t-sheet) var(--ease-sheet) forwards; }
+  .duo-overlay[data-state="open"] { animation: nata-fade-in var(--t-sheet) var(--ease-sheet); }
+  .duo-overlay[data-state="closed"] { animation: nata-fade-out var(--t-sheet) var(--ease-sheet) forwards; }
+  .duo-panel { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: var(--r-xl) 0 0 var(--r-xl); background: var(--raised); outline: 0; transition: transform var(--t-sheet) var(--ease-sheet), visibility 0s; }
+  .duo-detail { visibility: hidden; transform: translateX(100%); transition-delay: 0s, var(--t-sheet); }
+  .duo[data-detail] .duo-detail { visibility: visible; transform: none; transition-delay: 0s; }
+  .panel-head .duo-back { margin: -8px 0 -8px -12px; }
+  .panel-head:has(.duo-back) { justify-content: flex-start; gap: 4px; }
+  @media (min-width: 900px) {
+    .duo[data-detail] { --out: 200%; }
+    .duo[data-detail] .duo-panel:not(.duo-detail) { transform: translateX(-100%); }
+    .duo-detail { border-left: 1px solid var(--line); border-radius: 0; }
+  }
+  @media (max-width: 420px) { .duo-panel { border-radius: 0; } }
+
+  /* item de lista que abre algo */
+  .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 12px; border-radius: var(--r-md); text-align: left; transition: background-color var(--t-fast) ease; }
+  .row > :first-child { flex: 1; min-width: 0; }
+  .row > svg { flex: none; color: var(--muted); }
+  .row[aria-current="true"], .row[aria-pressed="true"] { background: var(--soft); }
+  @media (hover: hover) { .row:not([aria-current="true"], [aria-pressed="true"]):hover { background: var(--hover); } }
   @media (max-width: 520px) {
     .modal .actions .btn-primary { flex: 1; }
   }
@@ -183,6 +226,8 @@
 
 @keyframes nata-pop-in { from { opacity: 0; transform: scale(0.96); } }
 @keyframes nata-pop-out { to { opacity: 0; transform: scale(0.98); } }
+@keyframes nata-side-in { from { transform: translateX(var(--out)); } }
+@keyframes nata-side-out { to { transform: translateX(var(--out)); } }
 @keyframes nata-fade-in { from { opacity: 0; } }
 @keyframes nata-fade-out { to { opacity: 0; } }
 @keyframes nata-spin { to { rotate: 1turn; } }
@@ -192,6 +237,7 @@
   .btn:active:not(:disabled), .icon-btn:active:not(:disabled) { transform: none !important; }
   .check::after { transform: rotate(45deg) !important; }
   .progress > i { transition: none !important; }
-  .modal[data-state="open"], .sheet[data-state="open"] { animation: nata-fade-in 200ms ease !important; }
-  .modal[data-state="closed"], .sheet[data-state="closed"] { animation: nata-fade-out 120ms ease forwards !important; }
+  .duo-panel, .sheet[data-covered] { transition: none !important; }
+  .modal[data-state="open"], .sheet[data-state="open"], .duo[data-state="open"] { animation: nata-fade-in 200ms ease !important; }
+  .modal[data-state="closed"], .sheet[data-state="closed"], .duo[data-state="closed"] { animation: nata-fade-out 120ms ease forwards !important; }
 }

@@ -25,10 +25,12 @@ Rápida, calma e com poucas cores. O que faz os apps parecerem da mesma família
 | `arquivos/tailwind.css` | liga as cores ao Tailwind v4 (`bg-surface`, `text-muted`, `rounded-card`) |
 | `arquivos/ui.tsx` | botão, botão de ícone, campo, erro, opções, progresso |
 | `arquivos/modal.tsx` | janela para computador (Radix) |
-| `arquivos/gaveta.tsx` | gaveta para celular (Vaul) |
+| `arquivos/gaveta.tsx` | gaveta de baixo, lateral, flutuante e empilhada (Vaul) |
+| `arquivos/gaveta-dupla.tsx` | duas gavetas lado a lado, lista e detalhe (Radix); copie junto com `gaveta.tsx` |
 | `arquivos/icone.svg` e `gerar-icones.mjs` | base do ícone do app e geração dos PNGs |
 | `guias/cores-e-cantos.md` | leia antes de escolher cor, canto ou fonte |
 | `guias/formularios.md` | leia antes de mexer em campo, validação ou formulário |
+| `guias/gavetas.md` | leia antes de usar gaveta: qual estilo serve para quê |
 | `guias/icones.md` | leia antes de escolher ícone |
 | `guias/movimento.md` | leia antes de animar |
 | `site/` | página que mostra os componentes de `arquivos/` funcionando; não copie para o app |
@@ -36,7 +38,7 @@ Rápida, calma e com poucas cores. O que faz os apps parecerem da mesma família
 
 ## App novo
 
-1. `npm install @fontsource-variable/figtree @fontsource-variable/fraunces lucide-react`, mais `radix-ui` se usar a janela e `vaul` se usar a gaveta.
+1. `npm install @fontsource-variable/figtree @fontsource-variable/fraunces lucide-react`, mais `radix-ui` se usar a janela, `vaul` se usar a gaveta e os dois para a dupla. As gavetas pedem React 19.
 2. Copie de `arquivos/` só o que for usar. O app passa a ser dono da cópia.
 3. No arquivo de entrada, nesta ordem:
    ```ts
@@ -81,6 +83,8 @@ Em React Native, Swift ou outra, use os valores de `guias/cores-e-cantos.md` e a
 - **Lista em grid passando da borda no celular:** use `grid-template-columns: minmax(0, 1fr)`.
 - **Foco perdido:** se um menu abre uma janela e fecha com animação, ele rouba o foco de volta. Evite com `onCloseAutoFocus`.
 - **Rodapé fixo da gaveta:** precisa descontar o respiro de baixo, senão o conteúdo aparece sob o botão. A classe `.sheet-foot` já faz isso.
+- **Foco que não volta ao fechar:** o Radix só devolve o foco com o `Trigger` dele. As peças daqui usam `useReturnFocus`, de `ui.tsx`.
+- **Gaveta flutuante que não arrasta:** não remova o `::after` que o Vaul cria; deixe transparente.
 - **`field-sizing: content`** ignora `rows`: defina `min-height` no texto longo.
 - **Barra de progresso preta em um lugar e laranja em outro:** é sempre `--hl`. Só vira `--danger` ou `--warn` quando avisa de um limite.
 - **Uso offline:** a Fraunces traz vários alfabetos. Guarde só o latino no service worker.

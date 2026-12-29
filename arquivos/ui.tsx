@@ -1,5 +1,5 @@
 import { CircleAlert } from 'lucide-react'
-import { useId, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react'
+import { useId, useLayoutEffect, useRef, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react'
 
 type Variant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
 
@@ -92,3 +92,18 @@ export function Discard({ onDiscard, onKeep }: { onDiscard: () => void; onKeep: 
 
 /** Use no primeiro campo: autoFocus={focusOnOpen()}. Só no computador: no celular o teclado cobriria o formulário */
 export const focusOnOpen = () => matchMedia('(hover: hover) and (pointer: fine)').matches
+
+/**
+ * Ao fechar, devolve o foco a quem abriu. O Radix só faz isso sozinho com o Trigger dele.
+ * Use o retorno em onCloseAutoFocus.
+ */
+export function useReturnFocus(open: boolean) {
+  const from = useRef<Element | null>(null)
+  useLayoutEffect(() => {
+    if (open) from.current = document.activeElement
+  }, [open])
+  return (e: Event) => {
+    e.preventDefault()
+    if (from.current instanceof HTMLElement && from.current.isConnected) from.current.focus()
+  }
+}

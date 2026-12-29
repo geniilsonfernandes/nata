@@ -1,17 +1,19 @@
 import {
   ArrowLeft, Bell, Check, ChevronRight, CircleAlert, Download, Ellipsis, LoaderCircle, LogOut, Pencil, Plus, Search, Sprout, Star, Trash2, TriangleAlert, Upload, X,
 } from 'lucide-react'
-import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import css from '../../arquivos/nata.css?raw'
 import { Gaveta } from '../../arquivos/gaveta'
 import { Modal } from '../../arquivos/modal'
 import { Button, ErrorText, Field, focusOnOpen, IconButton, Options, Progress } from '../../arquivos/ui'
+import { FormPlanta } from './FormPlanta'
+import { Gavetas } from './Gavetas'
 import { Movimento } from './Movimento'
 import { Bloco, Codigo, Copiar, Secao } from './pecas'
 
 const SECOES = [
   ['sobre', 'Sobre'], ['instalar', 'Instalar'], ['exemplo', 'Exemplo'], ['cores', 'Cores'], ['fontes', 'Fontes'], ['cantos', 'Cantos'], ['botoes', 'Botões'], ['campos', 'Campos'],
-  ['selecao', 'Seleção'], ['avisos', 'Avisos'], ['janelas', 'Janelas'], ['movimento', 'Movimento'], ['icones', 'Ícones'],
+  ['selecao', 'Seleção'], ['avisos', 'Avisos'], ['janelas', 'Janelas'], ['gavetas', 'Gavetas'], ['movimento', 'Movimento'], ['icones', 'Ícones'],
 ] as const
 
 /** Os valores saem do próprio nata.css, então nunca ficam desatualizados aqui */
@@ -75,40 +77,6 @@ function useSecaoAtual() {
     }
   }, [])
   return atual
-}
-
-function FormPlanta({ nome, setNome, campo, onSave, onCancel, rodape, focar = false }: {
-  nome: string
-  setNome: (v: string) => void
-  campo: RefObject<HTMLInputElement | null>
-  onSave: () => void
-  onCancel: () => void
-  rodape: string
-  focar?: boolean
-}) {
-  const [tentou, setTentou] = useState(false)
-  const erro = nome.trim() ? '' : 'Escreva um nome.'
-  return (
-    <form
-      className="form"
-      noValidate
-      onSubmit={(e) => {
-        e.preventDefault()
-        setTentou(true)
-        if (erro) return campo.current?.focus()
-        onSave()
-      }}
-    >
-      <Field label="Nome" error={tentou ? erro : ''}>
-        {(p) => <input {...p} ref={campo} value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Ex.: Jiboia" autoComplete="off" autoFocus={focar} />}
-      </Field>
-      <Field label="Cuidados" optional hint="Rega, sol e adubo.">{(p) => <textarea {...p} />}</Field>
-      <div className={rodape}>
-        <Button variant="ghost" onClick={onCancel}>Cancelar</Button>
-        <Button variant="primary" type="submit">Salvar</Button>
-      </div>
-    </form>
-  )
 }
 
 /** Uma tela pequena montada só com as peças da Nata */
@@ -249,7 +217,7 @@ function Selecao() {
 }
 
 function Janelas() {
-  const [aberta, setAberta] = useState<'janela' | 'gaveta' | 'excluir' | null>(null)
+  const [aberta, setAberta] = useState<'janela' | 'excluir' | null>(null)
   const [nome, setNome] = useState('')
   const campo = useRef<HTMLInputElement>(null)
   const fechar = () => { setAberta(null); setNome('') }
@@ -273,23 +241,6 @@ function Janelas() {
         <div className="linha"><Button onClick={() => setAberta('janela')}>Abrir janela</Button></div>
       </Bloco>
       <Bloco
-        titulo="Gaveta"
-        codigo={`<Gaveta open={aberta} onClose={fechar} title="Nova planta" dirty={!!nome}>
-  {(dismiss) => (
-    <form className="form">
-      ...
-      <div className="sheet-foot">
-        <Button variant="ghost" onClick={dismiss}>Cancelar</Button>
-        <Button variant="primary" type="submit">Salvar</Button>
-      </div>
-    </form>
-  )}
-</Gaveta>`}
-      >
-        <p className="apoio">Para o celular. Dá para arrastar para baixo, e os botões ficam sempre à vista.</p>
-        <div className="linha"><Button onClick={() => setAberta('gaveta')}>Abrir gaveta</Button></div>
-      </Bloco>
-      <Bloco
         titulo="Confirmação"
         codigo={`<Modal open={aberta} onClose={fechar} title="Excluir Manjericão?" description="...">
   <div className="actions">
@@ -304,9 +255,6 @@ function Janelas() {
       <Modal open={aberta === 'janela'} onClose={fechar} title="Nova planta" dirty={!!nome}>
         {(dismiss) => <FormPlanta nome={nome} setNome={setNome} campo={campo} onSave={fechar} onCancel={dismiss} rodape="actions" focar={focusOnOpen()} />}
       </Modal>
-      <Gaveta open={aberta === 'gaveta'} onClose={fechar} title="Nova planta" dirty={!!nome}>
-        {(dismiss) => <FormPlanta nome={nome} setNome={setNome} campo={campo} onSave={fechar} onCancel={dismiss} rodape="sheet-foot" />}
-      </Gaveta>
       <Modal open={aberta === 'excluir'} onClose={fechar} title="Excluir Manjericão?" description="As regas e as notas dela também serão apagadas.">
         <div className="actions">
           <Button variant="ghost" onClick={fechar}>Cancelar</Button>
@@ -482,8 +430,12 @@ export function App() {
             </div>
           </Secao>
 
-          <Secao id="janelas" titulo="Janelas e gavetas" texto="Entram rápido, saem mais rápido ainda e nunca jogam fora o que foi escrito sem perguntar.">
+          <Secao id="janelas" titulo="Janelas" texto="Entram rápido, saem mais rápido ainda e nunca jogam fora o que foi escrito sem perguntar.">
             <Janelas />
+          </Secao>
+
+          <Secao id="gavetas" titulo="Gavetas" texto="Cinco jeitos de abrir algo sem sair da tela. Todas fecham com Esc, no X ou tocando fora.">
+            <Gavetas />
           </Secao>
 
           <Secao id="movimento" titulo="Movimento" texto="Rápido, discreto e sem quicar. Se não confirma um toque nem mostra de onde algo veio, não anima.">

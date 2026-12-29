@@ -117,3 +117,13 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em;
   .receitas td[data-t] { font-size: 13px; }
   .receitas td[data-t]::before { content: attr(data-t) ": "; }
 }
+
+/* Gavetas */
+.itens { margin: 0 -12px; }
+.duas { display: grid; }
+.duas b, .row > b { font-weight: 600; }
+.qual { display: grid; margin: 0; }
+.qual div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.qual div:first-child { padding-top: 0; border: 0; }
+.qual dt { color: var(--muted); }
+.qual dd { margin: 0; font-weight: 600; }

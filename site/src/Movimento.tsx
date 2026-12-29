@@ -22,6 +22,7 @@ const RECEITAS = [
   ['Menu', 'Cresce de 96% a partir do botão que abriu', '160 ms', '120 ms'],
   ['Janela', 'Cresce de 96% a partir do centro', '200 ms', '120 ms'],
   ['Gaveta', 'Sobe da borda e segue o dedo', '500 ms', '500 ms'],
+  ['Gaveta dupla', 'As duas andam juntas para o lado', '500 ms', '500 ms'],
   ['Seção que abre', 'Só a seta gira; o conteúdo aparece direto', '200 ms', '200 ms'],
   ['Progresso', 'O preenchimento desliza', '400 ms', '400 ms'],
   ['Carregando', 'Giro contínuo, só depois de 300 ms de espera', '800 ms por volta', 'Na hora'],
