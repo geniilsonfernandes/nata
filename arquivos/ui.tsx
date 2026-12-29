@@ -90,5 +90,5 @@ export function Discard({ onDiscard, onKeep }: { onDiscard: () => void; onKeep: 
   )
 }
 
-/** Foco automático só no computador: no celular o teclado cobriria o formulário */
+/** Use no primeiro campo: autoFocus={focusOnOpen()}. Só no computador: no celular o teclado cobriria o formulário */
 export const focusOnOpen = () => matchMedia('(hover: hover) and (pointer: fine)').matches

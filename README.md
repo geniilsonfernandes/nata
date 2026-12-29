@@ -9,3 +9,14 @@ git clone https://github.com/geniilsonfernandes/nata.git ~/.claude/skills/nata
 ```
 
 Depois, abra um projeto e peça "aplica a Nata neste app". As regras começam em `SKILL.md`, e `exemplo.html` mostra tudo funcionando.
+
+## Página dos componentes
+
+Fica em `site/` e usa os próprios arquivos de `arquivos/`. Para abrir no computador:
+
+```bash
+npm --prefix site ci
+npm --prefix site run dev
+```
+
+O endereço é `http://localhost:5190`. Para publicar na Vercel, rode `vercel deploy --prod` na raiz do repositório.

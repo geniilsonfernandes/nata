@@ -31,7 +31,8 @@ Rápida, calma e com poucas cores. O que faz os apps parecerem da mesma família
 | `guias/formularios.md` | leia antes de mexer em campo, validação ou formulário |
 | `guias/icones.md` | leia antes de escolher ícone |
 | `guias/movimento.md` | leia antes de animar |
-| `exemplo.html` | tudo isso funcionando; abra no navegador para comparar |
+| `site/` | página que mostra os componentes de `arquivos/` funcionando; não copie para o app |
+| `exemplo.html` | estudo das telas do Finanças e do Inscrições; abra no navegador para comparar |
 
 ## App novo
 
@@ -83,6 +84,10 @@ Em React Native, Swift ou outra, use os valores de `guias/cores-e-cantos.md` e a
 - **`field-sizing: content`** ignora `rows`: defina `min-height` no texto longo.
 - **Barra de progresso preta em um lugar e laranja em outro:** é sempre `--hl`. Só vira `--danger` ou `--warn` quando avisa de um limite.
 - **Uso offline:** a Fraunces traz vários alfabetos. Guarde só o latino no service worker.
+
+## Ao mudar a Nata
+
+A página em `site/` usa os arquivos de `arquivos/` diretamente. Componente novo ganha um bloco em `site/src/App.tsx`. Confira com `npm --prefix site run build`. Envio ao GitHub e publicação (`vercel deploy --prod`, na raiz) só quando a pessoa pedir.
 
 ## Conferir antes de entregar
 
