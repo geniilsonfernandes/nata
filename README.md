@@ -6,7 +6,13 @@ Veja os componentes em https://nata-ui.vercel.app.
 
 ## Em um app novo
 
-Com React 19, TypeScript e Tailwind 4:
+O jeito mais rápido é o [modelo](https://github.com/geniilsonfernandes/nata-modelo), em Vite, com menu, temas, ícone e uma tela de exemplo:
+
+```bash
+npx degit geniilsonfernandes/nata-modelo meu-app
+```
+
+Em Next.js, ou em projeto já criado com React 19, TypeScript e Tailwind 4:
 
 ```bash
 npx shadcn@latest init https://nata-ui.vercel.app/r/nata.json

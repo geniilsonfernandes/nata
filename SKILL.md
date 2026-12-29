@@ -40,7 +40,14 @@ Rápida, calma e com poucas cores. O que faz os apps parecerem da mesma família
 
 ## App novo
 
-**Com React 19, TypeScript e Tailwind 4, use o catálogo:**
+**Do zero, em Vite, comece pelo modelo.** Já vem com menu, temas, ícone, janela e gaveta:
+
+1. `npx degit geniilsonfernandes/nata-modelo <pasta>`, depois `npm install`.
+2. Siga o `README.md` dele: nome, ícone e telas. O menu sai de `src/telas.ts`.
+3. Troque a tela de exemplo pela primeira tela do app e apague `Tarefas.tsx` e `tarefas.dados.ts`.
+4. Não traz login, sincronização nem uso offline: só acrescente se a pessoa pedir.
+
+**Em Next.js, ou em projeto já criado com React 19, TypeScript e Tailwind 4, use o catálogo:**
 
 1. O atalho `@/` precisa existir. No Next.js já vem; no Vite, configure em `vite.config.ts`, `tsconfig.json` e `tsconfig.app.json`, e deixe `@import "tailwindcss";` no CSS principal.
 2. `npx shadcn@latest init https://nata-ui.vercel.app/r/nata.json` traz fontes, cores, botões e campos. Não rode o `init` padrão do shadcn: as cores dele têm nomes iguais aos daqui.
@@ -53,7 +60,7 @@ Rápida, calma e com poucas cores. O que faz os apps parecerem da mesma família
 2. Copie de `arquivos/` só o que for usar, sempre com `tema.ts` e `nata.css`. O app passa a ser dono da cópia.
 3. Em JavaScript, tire os tipos e renomeie para `.jsx`.
 
-**Nos dois casos:** `theme-color` `#f8f7f2` no claro e `#171513` no escuro.
+**Sem o modelo:** `theme-color` `#f8f7f2` no claro e `#171513` no escuro.
 
 ## App que já existe
 

@@ -345,9 +345,23 @@ export function App() {
             </div>
           </section>
 
-          <Secao id="instalar" titulo="Instalar" texto="Há dois jeitos, e eles funcionam juntos: o comando traz as peças prontas, e a skill ensina o Claude Code a montar telas com elas.">
+          <Secao id="instalar" titulo="Instalar" texto="Há três jeitos, e eles funcionam juntos: o modelo é um app pronto para começar, o comando traz as peças, e a skill ensina o Claude Code a montar telas com elas.">
             <div className="card bloco">
-              <h3>Em um app novo, com um comando</h3>
+              <h3>Do zero, com o modelo</h3>
+              <ol className="instalar">
+                <li>
+                  <h4>1. Crie o app</h4>
+                  <p>Um app em Vite com menu, temas, ícone e uma tela de exemplo. Troque <code>meu-app</code> pelo nome da pasta.</p>
+                  <Codigo nome="comando de criar o app" texto="npx degit geniilsonfernandes/nata-modelo meu-app" />
+                </li>
+                <li>
+                  <h4>2. Abra</h4>
+                  <p>Entre na pasta, rode <code>npm install</code> e <code>npm run dev</code>. O <a href="https://github.com/geniilsonfernandes/nata-modelo#readme">passo a passo</a> mostra como trocar nome, ícone e telas.</p>
+                </li>
+              </ol>
+            </div>
+            <div className="card bloco">
+              <h3>Em um projeto já criado, com um comando</h3>
               <ol className="instalar">
                 <li>
                   <h4>1. Prepare o app</h4>
@@ -355,7 +369,7 @@ export function App() {
                 </li>
                 <li>
                   <h4>2. Instale a base</h4>
-                  <p>Traz fontes, cores, botões e campos. Use em app novo: as cores do shadcn têm nomes iguais aos da Nata.</p>
+                  <p>Traz fontes, cores, botões e campos. Não use se o projeto já tem as cores do shadcn: elas têm nomes iguais aos da Nata.</p>
                   <Codigo nome="comando de instalar a base" texto={comando('nata', 'init')} />
                 </li>
                 <li>
