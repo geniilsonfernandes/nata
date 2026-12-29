@@ -1,0 +1,23 @@
+/* Liga os tokens ao Tailwind v4. Importe depois de "tailwindcss" e de "nata.css". */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-field: var(--field);
+  --color-hover: var(--hover);
+  --color-soft: var(--soft);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-hl: var(--hl);
+  --color-hl-text: var(--hl-text);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-body);
+  --font-title: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --radius-block: var(--r-md);
+  --radius-card: var(--r-lg);
+  --radius-panel: var(--r-xl);
+}

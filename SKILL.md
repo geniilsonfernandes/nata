@@ -1,0 +1,97 @@
+---
+name: nata
+description: Aplica a Nata, a identidade visual creme dos apps do Genilson (fundo creme, cartões brancos, ação em preto, títulos com serifa, botões em pílula, laranja só em detalhes) em um app novo ou existente. Traz cores, componentes React, formulários, ícones, movimento e ícone do app prontos para copiar. Use quando pedirem "Nata", "identidade creme", "meu estilo", "o mesmo visual do Finanças ou do Inscrições", ou ao criar ou mudar telas de um app que já usa essa identidade.
+---
+
+# Nata
+
+A identidade creme dos apps.
+
+Rápida, calma e com poucas cores. O que faz os apps parecerem da mesma família:
+
+- fundo creme e cartões brancos, sem borda e sem sombra
+- ação principal em preto (creme no escuro), uma por tela
+- títulos em Fraunces; todo o resto em Figtree
+- botões, busca e etiquetas em pílula
+- laranja só em progresso, contador e novidade
+
+**Cada app escolhe:** o símbolo do ícone e as cores do próprio assunto, como o verde de entrada no Finanças. Dê nome a essas cores e mantenha-as fora dos botões.
+
+## O que há aqui
+
+| Arquivo | Para quê |
+|---|---|
+| `arquivos/nata.css` | cores, cantos, tempos e classes dos componentes, claro e escuro |
+| `arquivos/tailwind.css` | liga as cores ao Tailwind v4 (`bg-surface`, `text-muted`, `rounded-card`) |
+| `arquivos/ui.tsx` | botão, botão de ícone, campo, erro, opções, progresso |
+| `arquivos/modal.tsx` | janela para computador (Radix) |
+| `arquivos/gaveta.tsx` | gaveta para celular (Vaul) |
+| `arquivos/icone.svg` e `gerar-icones.mjs` | base do ícone do app e geração dos PNGs |
+| `guias/cores-e-cantos.md` | leia antes de escolher cor, canto ou fonte |
+| `guias/formularios.md` | leia antes de mexer em campo, validação ou formulário |
+| `guias/icones.md` | leia antes de escolher ícone |
+| `guias/movimento.md` | leia antes de animar |
+| `exemplo.html` | tudo isso funcionando; abra no navegador para comparar |
+
+## App novo
+
+1. `npm install @fontsource-variable/figtree @fontsource-variable/fraunces lucide-react`, mais `radix-ui` se usar a janela e `vaul` se usar a gaveta.
+2. Copie de `arquivos/` só o que for usar. O app passa a ser dono da cópia.
+3. No arquivo de entrada, nesta ordem:
+   ```ts
+   import '@fontsource-variable/figtree/index.css'
+   import '@fontsource-variable/fraunces/opsz.css'
+   import './nata.css'
+   ```
+   Com Tailwind, em vez de `nata.css` importe um CSS com `@import "tailwindcss"; @import "./nata.css"; @import "./tailwind.css";`.
+4. No `index.html`, `theme-color` `#f8f7f2` no claro e `#171513` no escuro.
+5. Projeto em JavaScript: tire os tipos e renomeie para `.jsx`.
+
+## App que já existe
+
+1. Branch separada. Leia todas as telas antes de mudar a primeira.
+2. **Se o app já usa esta identidade, siga os nomes dele** (veja abaixo) e não copie os arquivos de novo.
+3. Troque as cores do app pelos tokens. Depois fontes e cantos, componentes, ícones, formulários e, por último, movimento.
+4. Mantenha dados, login e sincronização como estão. Mudança de comportamento só as dos guias, e conte quais foram.
+5. Procure sobras: cor escrita direto no componente, símbolo ou emoji no lugar de ícone, texto menor que 13 px.
+
+O CSS daqui fica em `@layer`. Um reset antigo fora de camada, como `button { padding: 0 }`, ganha dele: ponha esse reset em `@layer base`.
+
+### Nomes em cada app
+
+| Aqui e no Inscrições | Finanças |
+|---|---|
+| `--bg` | `--tela` |
+| `--surface` | `--superficie` |
+| `--raised` | `--elevado` |
+| `--field`, `--field-line` | `--campo`, `--linha-campo` |
+| `--hover`, `--soft` | `--realce`, `--suave` |
+| `--text`, `--muted`, `--line` | `--texto`, `--apagado`, `--linha` |
+| `--accent`, `--on-accent` | `--acao`, `--sobre-acao` |
+| `--hl`, `--hl-text` | `--destaque`, `--destaque-texto` |
+| `--danger`, `--warn` | `--perigo`, `--aviso` |
+
+## Outra tecnologia
+
+Em React Native, Swift ou outra, use os valores de `guias/cores-e-cantos.md` e as regras dos guias, e refaça os componentes com o que a plataforma oferece. O tema escuro precisa dos dois valores de cada cor.
+
+## Erros que já aconteceram
+
+- **Lista em grid passando da borda no celular:** use `grid-template-columns: minmax(0, 1fr)`.
+- **Foco perdido:** se um menu abre uma janela e fecha com animação, ele rouba o foco de volta. Evite com `onCloseAutoFocus`.
+- **Rodapé fixo da gaveta:** precisa descontar o respiro de baixo, senão o conteúdo aparece sob o botão. A classe `.sheet-foot` já faz isso.
+- **`field-sizing: content`** ignora `rows`: defina `min-height` no texto longo.
+- **Barra de progresso preta em um lugar e laranja em outro:** é sempre `--hl`. Só vira `--danger` ou `--warn` quando avisa de um limite.
+- **Uso offline:** a Fraunces traz vários alfabetos. Guarde só o latino no service worker.
+
+## Conferir antes de entregar
+
+Olhe as telas de verdade, com dados de exemplo e nunca com os dados reais da pessoa:
+
+- [ ] 360 px e 1280 px, claro e escuro, sem rolagem para o lado
+- [ ] nome longo, valor alto e lista vazia
+- [ ] salvar com campo vazio: o erro aparece e o foco vai até ele
+- [ ] fechar com algo digitado: o app pergunta
+- [ ] Tab, Enter e Esc funcionam, e o foco fica dentro da janela
+- [ ] build e testes do projeto
+- [ ] diga o que não testou, como celular de verdade e login real
