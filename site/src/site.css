@@ -32,9 +32,11 @@ details.codigo { border-top: 1px solid var(--line); padding-top: 4px; margin-bot
 .codigo summary::-webkit-details-marker { display: none; }
 .codigo summary svg { transition: transform var(--t-base) var(--ease-out); }
 .codigo[open] summary svg { transform: rotate(90deg); }
-.codigo > div { position: relative; margin-bottom: 8px; }
-.codigo pre { margin: 0; padding: 14px 56px 14px 14px; overflow-x: auto; border-radius: var(--r-md); background: var(--bg); font: 13px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
-.codigo .icon-btn { position: absolute; top: 2px; right: 2px; background: var(--bg); }
+.trecho { display: flex; align-items: start; border-radius: var(--r-md); background: var(--bg); }
+.codigo .trecho { margin-bottom: 8px; }
+.trecho pre { flex: 1; min-width: 0; margin: 0; padding: 14px 0 14px 14px; overflow-x: auto; border-radius: var(--r-md); font: 13px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+.instalar pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.trecho .icon-btn { margin: 2px; }
 
 .cores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .cor { display: grid; align-content: start; gap: 10px; width: 100%; padding: 10px 10px 14px; text-align: left; }
@@ -81,6 +83,10 @@ details.codigo { border-top: 1px solid var(--line); padding-top: 4px; margin-bot
   html { scroll-behavior: auto; }
   .codigo summary svg { transition: none; }
 }
+
+.instalar { display: grid; gap: 24px; counter-reset: passo; }
+.instalar > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.instalar p { color: var(--muted); }
 
 /* Movimento */
 .ritmo { display: grid; gap: 8px; max-width: 380px; }

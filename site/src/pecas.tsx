@@ -16,9 +16,19 @@ export function Secao({ id, titulo, texto, children }: { id: string; titulo: str
   )
 }
 
+/** Texto para copiar, sempre à vista */
+export function Codigo({ texto, nome }: { texto: string; nome: string }) {
+  const copiar = useContext(Copiar)
+  return (
+    <div className="trecho">
+      <pre tabIndex={0}><code>{texto}</code></pre>
+      <IconButton label={`Copiar ${nome}`} onClick={() => copiar(texto, 'Copiado')}><Copy size={20} aria-hidden /></IconButton>
+    </div>
+  )
+}
+
 /** Cartão com o componente funcionando e o código para copiar */
 export function Bloco({ titulo, codigo, children }: { titulo: string; codigo?: string; children: ReactNode }) {
-  const copiar = useContext(Copiar)
   return (
     <div className="card bloco">
       <h3>{titulo}</h3>
@@ -26,10 +36,7 @@ export function Bloco({ titulo, codigo, children }: { titulo: string; codigo?: s
       {codigo && (
         <details className="codigo">
           <summary><ChevronRight size={16} aria-hidden />Ver código</summary>
-          <div>
-            <pre tabIndex={0}><code>{codigo}</code></pre>
-            <IconButton label={`Copiar código de ${titulo}`} onClick={() => copiar(codigo, 'Código copiado')}><Copy size={20} aria-hidden /></IconButton>
-          </div>
+          <Codigo texto={codigo} nome={`código de ${titulo}`} />
         </details>
       )}
     </div>

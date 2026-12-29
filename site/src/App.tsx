@@ -7,10 +7,10 @@ import { Gaveta } from '../../arquivos/gaveta'
 import { Modal } from '../../arquivos/modal'
 import { Button, ErrorText, Field, focusOnOpen, IconButton, Options, Progress } from '../../arquivos/ui'
 import { Movimento } from './Movimento'
-import { Bloco, Copiar, Secao } from './pecas'
+import { Bloco, Codigo, Copiar, Secao } from './pecas'
 
 const SECOES = [
-  ['sobre', 'Sobre'], ['exemplo', 'Exemplo'], ['cores', 'Cores'], ['fontes', 'Fontes'], ['cantos', 'Cantos'], ['botoes', 'Botões'], ['campos', 'Campos'],
+  ['sobre', 'Sobre'], ['instalar', 'Instalar'], ['exemplo', 'Exemplo'], ['cores', 'Cores'], ['fontes', 'Fontes'], ['cantos', 'Cantos'], ['botoes', 'Botões'], ['campos', 'Campos'],
   ['selecao', 'Seleção'], ['avisos', 'Avisos'], ['janelas', 'Janelas'], ['movimento', 'Movimento'], ['icones', 'Ícones'],
 ] as const
 
@@ -359,6 +359,29 @@ export function App() {
               <div><span className="apoio">Criado por</span><strong>Genilson Fernandes</strong><span className="apoio">Desenvolvedor full stack</span></div>
             </div>
           </section>
+
+          <Secao id="instalar" titulo="Instalar a skill" texto="A Nata é uma skill do Claude Code: depois de instalada, é só pedir e ele aplica o estilo no seu projeto.">
+            <div className="card bloco">
+              <ol className="instalar">
+                <li>
+                  <h3>1. Instale</h3>
+                  <p>Cole no terminal. Precisa ter o Git e o Claude Code. No Windows, use o PowerShell.</p>
+                  <Codigo nome="comando de instalar" texto={'git clone https://github.com/geniilsonfernandes/nata.git "$HOME/.claude/skills/nata"'} />
+                  <p className="apoio">O repositório é privado: por enquanto, só instala quem tem acesso a ele no GitHub.</p>
+                </li>
+                <li>
+                  <h3>2. Use</h3>
+                  <p>Abra seu projeto numa conversa nova do Claude Code e peça com suas palavras, ou digite <code>/nata</code>.</p>
+                  <Codigo nome="pedido de exemplo" texto="Aplica a Nata neste app" />
+                </li>
+                <li>
+                  <h3>3. Atualize</h3>
+                  <p>Traz a versão mais nova da skill. Os apps que já usam a Nata não mudam sozinhos.</p>
+                  <Codigo nome="comando de atualizar" texto={'git -C "$HOME/.claude/skills/nata" pull'} />
+                </li>
+              </ol>
+            </div>
+          </Secao>
 
           <Secao id="exemplo" titulo="Tudo junto" texto="Uma tela pequena, com um só botão preto e o laranja mostrando o progresso.">
             <Exemplo />
